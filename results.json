@@ -1,0 +1,347 @@
+{
+  "test_results": [
+    {
+      "question": "how do i get food brought to my door",
+      "expected_faq": "faq_01",
+      "semantic": {
+        "question": "how do i get food brought to my door",
+        "known_words": [
+          "food",
+          "brought",
+          "door"
+        ],
+        "fallback": false,
+        "message": null,
+        "top": [
+          {
+            "id": "faq_01",
+            "category": "delivery",
+            "document": "we deliver jollof rice and other meals across enugu within one hour using our dispatch riders",
+            "distance": 0.2934548854827881
+          },
+          {
+            "id": "faq_02",
+            "category": "payment",
+            "document": "you can pay with cash bank transfer or pos card when your food arrives",
+            "distance": 0.3939247727394104
+          },
+          {
+            "id": "faq_06",
+            "category": "booking",
+            "document": "you should place large party orders at least two days before your event",
+            "distance": 0.42346423864364624
+          }
+        ],
+        "distance": 0.2934548854827881
+      },
+      "keyword": {
+        "question": "how do i get food brought to my door",
+        "match": {
+          "id": "faq_02",
+          "category": "payment",
+          "score": 1,
+          "matched_words": [
+            "food"
+          ]
+        },
+        "top": [
+          {
+            "id": "faq_02",
+            "category": "payment",
+            "score": 1,
+            "matched_words": [
+              "food"
+            ]
+          },
+          {
+            "id": "faq_07",
+            "category": "allergies",
+            "score": 1,
+            "matched_words": [
+              "food"
+            ]
+          },
+          {
+            "id": "faq_01",
+            "category": "delivery",
+            "score": 0,
+            "matched_words": []
+          }
+        ]
+      },
+      "which_did_better": "Semantic"
+    },
+    {
+      "question": "how can i settle my bill",
+      "expected_faq": "faq_02",
+      "semantic": {
+        "question": "how can i settle my bill",
+        "known_words": [
+          "settle",
+          "bill"
+        ],
+        "fallback": false,
+        "message": null,
+        "top": [
+          {
+            "id": "faq_02",
+            "category": "payment",
+            "document": "you can pay with cash bank transfer or pos card when your food arrives",
+            "distance": 0.02166128158569336
+          },
+          {
+            "id": "faq_10",
+            "category": "refunds",
+            "document": "if your order arrives cold or damaged call us within thirty minutes for a refund or replacement",
+            "distance": 0.5040661692619324
+          },
+          {
+            "id": "faq_07",
+            "category": "allergies",
+            "document": "tell us about any food allergy before you order and we will avoid that ingredient",
+            "distance": 0.5252339839935303
+          }
+        ],
+        "distance": 0.02166128158569336
+      },
+      "keyword": {
+        "question": "how can i settle my bill",
+        "match": null,
+        "top": [
+          {
+            "id": "faq_01",
+            "category": "delivery",
+            "score": 0,
+            "matched_words": []
+          },
+          {
+            "id": "faq_02",
+            "category": "payment",
+            "score": 0,
+            "matched_words": []
+          },
+          {
+            "id": "faq_03",
+            "category": "menu",
+            "score": 0,
+            "matched_words": []
+          }
+        ]
+      },
+      "which_did_better": "Semantic"
+    },
+    {
+      "question": "what do you cook for lunch and dinner",
+      "expected_faq": "faq_03",
+      "semantic": {
+        "question": "what do you cook for lunch and dinner",
+        "known_words": [
+          "cook",
+          "lunch",
+          "dinner"
+        ],
+        "fallback": false,
+        "message": null,
+        "top": [
+          {
+            "id": "faq_03",
+            "category": "menu",
+            "document": "our menu has jollof rice fried rice egusi soup pounded yam and grilled chicken",
+            "distance": 0.15409612655639648
+          },
+          {
+            "id": "faq_01",
+            "category": "delivery",
+            "document": "we deliver jollof rice and other meals across enugu within one hour using our dispatch riders",
+            "distance": 0.3438671827316284
+          },
+          {
+            "id": "faq_10",
+            "category": "refunds",
+            "document": "if your order arrives cold or damaged call us within thirty minutes for a refund or replacement",
+            "distance": 0.46669191122055054
+          }
+        ],
+        "distance": 0.15409612655639648
+      },
+      "keyword": {
+        "question": "what do you cook for lunch and dinner",
+        "match": null,
+        "top": [
+          {
+            "id": "faq_01",
+            "category": "delivery",
+            "score": 0,
+            "matched_words": []
+          },
+          {
+            "id": "faq_02",
+            "category": "payment",
+            "score": 0,
+            "matched_words": []
+          },
+          {
+            "id": "faq_03",
+            "category": "menu",
+            "score": 0,
+            "matched_words": []
+          }
+        ]
+      },
+      "which_did_better": "Semantic"
+    },
+    {
+      "question": "my food reached me spoilt what do i do",
+      "expected_faq": "faq_10",
+      "semantic": {
+        "question": "my food reached me spoilt what do i do",
+        "known_words": [
+          "food"
+        ],
+        "fallback": false,
+        "message": null,
+        "top": [
+          {
+            "id": "faq_02",
+            "category": "payment",
+            "document": "you can pay with cash bank transfer or pos card when your food arrives",
+            "distance": 0.1677260398864746
+          },
+          {
+            "id": "faq_07",
+            "category": "allergies",
+            "document": "tell us about any food allergy before you order and we will avoid that ingredient",
+            "distance": 0.22391146421432495
+          },
+          {
+            "id": "faq_06",
+            "category": "booking",
+            "document": "you should place large party orders at least two days before your event",
+            "distance": 0.314619243144989
+          }
+        ],
+        "distance": 0.1677260398864746
+      },
+      "keyword": {
+        "question": "my food reached me spoilt what do i do",
+        "match": {
+          "id": "faq_02",
+          "category": "payment",
+          "score": 1,
+          "matched_words": [
+            "food"
+          ]
+        },
+        "top": [
+          {
+            "id": "faq_02",
+            "category": "payment",
+            "score": 1,
+            "matched_words": [
+              "food"
+            ]
+          },
+          {
+            "id": "faq_07",
+            "category": "allergies",
+            "score": 1,
+            "matched_words": [
+              "food"
+            ]
+          },
+          {
+            "id": "faq_01",
+            "category": "delivery",
+            "score": 0,
+            "matched_words": []
+          }
+        ]
+      },
+      "which_did_better": "Neither"
+    }
+  ],
+  "calibration": [
+    {
+      "question": "can you deliver to my house",
+      "distance": 0.01825326681137085,
+      "top_id": "faq_01",
+      "accepted": true
+    },
+    {
+      "question": "do you cook for weddings",
+      "distance": 0.11702346801757812,
+      "top_id": "faq_09",
+      "accepted": true
+    },
+    {
+      "question": "where is your kitchen",
+      "distance": 0.04799163341522217,
+      "top_id": "faq_05",
+      "accepted": true
+    },
+    {
+      "question": "what if my food is cold when it arrives",
+      "distance": 0.0894622802734375,
+      "top_id": "faq_10",
+      "accepted": true
+    }
+  ],
+  "out_of_scope": [
+    {
+      "question": "do you sell car tyres and engine oil",
+      "semantic": {
+        "question": "do you sell car tyres and engine oil",
+        "known_words": [],
+        "fallback": true,
+        "message": "I'm not sure, please contact support",
+        "top": [],
+        "distance": null
+      }
+    },
+    {
+      "question": "what is the price of a laptop",
+      "semantic": {
+        "question": "what is the price of a laptop",
+        "known_words": [],
+        "fallback": true,
+        "message": "I'm not sure, please contact support",
+        "top": [],
+        "distance": null
+      }
+    },
+    {
+      "question": "can i open a savings account with your bank",
+      "semantic": {
+        "question": "can i open a savings account with your bank",
+        "known_words": [
+          "open",
+          "bank"
+        ],
+        "fallback": false,
+        "message": null,
+        "top": [
+          {
+            "id": "faq_02",
+            "category": "payment",
+            "document": "you can pay with cash bank transfer or pos card when your food arrives",
+            "distance": 0.1835477352142334
+          },
+          {
+            "id": "faq_04",
+            "category": "hours",
+            "document": "we are open every day from eight in the morning until ten at night",
+            "distance": 0.20324581861495972
+          },
+          {
+            "id": "faq_08",
+            "category": "packaging",
+            "document": "every takeaway meal comes in a sealed microwave safe pack with cutlery",
+            "distance": 0.4040692448616028
+          }
+        ],
+        "distance": 0.1835477352142334
+      }
+    }
+  ],
+  "distance_limit": 0.45
+}

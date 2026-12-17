@@ -1,0 +1,117 @@
+==============================================================================
+TASK 1: DATA
+==============================================================================
+FAQs: 10
+  faq_01 [delivery] we deliver jollof rice and other meals across enugu within one hour using our dispatch riders
+  faq_02 [payment] you can pay with cash bank transfer or pos card when your food arrives
+  faq_03 [menu] our menu has jollof rice fried rice egusi soup pounded yam and grilled chicken
+  faq_04 [hours] we are open every day from eight in the morning until ten at night
+  faq_05 [location] our kitchen is at twelve ogui road near the market in enugu
+  faq_06 [booking] you should place large party orders at least two days before your event
+  faq_07 [allergies] tell us about any food allergy before you order and we will avoid that ingredient
+  faq_08 [packaging] every takeaway meal comes in a sealed microwave safe pack with cutlery
+  faq_09 [catering] we cater weddings birthdays and office parties with a minimum of fifty plates
+  faq_10 [refunds] if your order arrives cold or damaged call us within thirty minutes for a refund or replacement
+Background sentences: 8
+  bg_1: our dispatch riders have hot meals brought to your door in less than an hour
+  bg_2: you can settle your bill with cash transfer or card when the food reaches you
+  bg_3: we cook jollof rice swallow and chicken for lunch and dinner
+  bg_4: the kitchen opens at eight in the morning and closes at ten at night every day
+  bg_5: find our kitchen beside the main market on ogui road in enugu
+  bg_6: book your party food at least two days early so we can prepare enough
+  bg_7: warn us if any ingredient can make you sick so we keep it out of your plate
+  bg_8: every takeaway meal is packed in a tight container with spoon and fork
+
+==============================================================================
+TASK 2: SEARCH ENGINE
+==============================================================================
+Word2Vec trained on 18 sentences (10 FAQs + 8 background)
+Parameters: vector_size=50, window=10, min_count=1, sg=1, epochs=300, seed=42
+Vocabulary size: 144 words
+ChromaDB collection: mama_chidi_faqs
+  stored items: 10 (FAQs only)
+  distance space: cosine
+FAQ vectors (first 3 numbers shown):
+  faq_01: [0.5703, 0.1782, 0.2869, ...]
+  faq_02: [-0.1629, -0.3860, -0.1930, ...]
+  faq_03: [0.3401, 0.9229, 0.0031, ...]
+  faq_04: [-0.2066, -0.6533, -0.4179, ...]
+  faq_05: [-0.3554, -0.1324, 0.0742, ...]
+  faq_06: [-0.0656, -0.0725, -0.7779, ...]
+  faq_07: [0.2425, -0.1767, -0.7874, ...]
+  faq_08: [-0.1790, 0.0091, -0.0510, ...]
+  faq_09: [-0.1603, 0.0044, 0.0990, ...]
+  faq_10: [0.4849, 0.0003, -0.1086, ...]
+
+==============================================================================
+TASK 3: TEST QUESTIONS
+==============================================================================
+| Question | Expected FAQ | Semantic top result | Keyword top result | Which did better? |
+|---|---|---|---|---|
+| how do i get food brought to my door | faq_01 (delivery) | faq_01 (delivery) d=0.293 | faq_02 (payment) (1 matched) | Semantic |
+| how can i settle my bill | faq_02 (payment) | faq_02 (payment) d=0.022 | no match | Semantic |
+| what do you cook for lunch and dinner | faq_03 (menu) | faq_03 (menu) d=0.154 | no match | Semantic |
+| my food reached me spoilt what do i do | faq_10 (refunds) | faq_02 (payment) d=0.168 | faq_02 (payment) (1 matched) | Neither |
+
+Detailed results:
+
+Q: how do i get food brought to my door
+  expected: faq_01 (delivery)
+  semantic known words: ['food', 'brought', 'door']
+  semantic #1: faq_01 (delivery) distance=0.2935 | we deliver jollof rice and other meals across enugu within one hour using our dispatch riders
+  semantic #2: faq_02 (payment) distance=0.3939 | you can pay with cash bank transfer or pos card when your food arrives
+  semantic #3: faq_06 (booking) distance=0.4235 | you should place large party orders at least two days before your event
+  keyword top: faq_02 (payment) score=1 matched=['food']
+  keyword #2: faq_07 (allergies) score=1 matched=['food']
+  keyword #3: faq_01 (delivery) score=0 matched=[]
+
+Q: how can i settle my bill
+  expected: faq_02 (payment)
+  semantic known words: ['settle', 'bill']
+  semantic #1: faq_02 (payment) distance=0.0217 | you can pay with cash bank transfer or pos card when your food arrives
+  semantic #2: faq_10 (refunds) distance=0.5041 | if your order arrives cold or damaged call us within thirty minutes for a refund or replacement
+  semantic #3: faq_07 (allergies) distance=0.5252 | tell us about any food allergy before you order and we will avoid that ingredient
+  keyword: no match
+
+Q: what do you cook for lunch and dinner
+  expected: faq_03 (menu)
+  semantic known words: ['cook', 'lunch', 'dinner']
+  semantic #1: faq_03 (menu) distance=0.1541 | our menu has jollof rice fried rice egusi soup pounded yam and grilled chicken
+  semantic #2: faq_01 (delivery) distance=0.3439 | we deliver jollof rice and other meals across enugu within one hour using our dispatch riders
+  semantic #3: faq_10 (refunds) distance=0.4667 | if your order arrives cold or damaged call us within thirty minutes for a refund or replacement
+  keyword: no match
+
+Q: my food reached me spoilt what do i do
+  expected: faq_10 (refunds)
+  semantic known words: ['food']
+  semantic #1: faq_02 (payment) distance=0.1677 | you can pay with cash bank transfer or pos card when your food arrives
+  semantic #2: faq_07 (allergies) distance=0.2239 | tell us about any food allergy before you order and we will avoid that ingredient
+  semantic #3: faq_06 (booking) distance=0.3146 | you should place large party orders at least two days before your event
+  keyword top: faq_02 (payment) score=1 matched=['food']
+  keyword #2: faq_07 (allergies) score=1 matched=['food']
+  keyword #3: faq_01 (delivery) score=0 matched=[]
+
+==============================================================================
+BONUS: DISTANCE LIMIT
+==============================================================================
+On-topic calibration questions:
+  'can you deliver to my house': best=faq_01 (delivery) distance=0.0183 -> answer
+  'do you cook for weddings': best=faq_09 (catering) distance=0.1170 -> answer
+  'where is your kitchen': best=faq_05 (location) distance=0.0480 -> answer
+  'what if my food is cold when it arrives': best=faq_10 (refunds) distance=0.0895 -> answer
+Maximum best distance on calibration questions: 0.1170
+Maximum best distance on the four test questions: 0.2935
+DISTANCE_LIMIT = 0.45
+Fallback message: "I'm not sure, please contact support"
+
+Out-of-scope demonstrations:
+  Q: 'do you sell car tyres and engine oil'
+     known content words: none -> no vector -> fallback
+     print: "I'm not sure, please contact support"
+  Q: 'what is the price of a laptop'
+     known content words: none -> no vector -> fallback
+     print: "I'm not sure, please contact support"
+  Q: 'can i open a savings account with your bank'
+     best=faq_02 (payment) distance=0.1835 <= 0.45 -> returns result (not fallback)
+
+Results saved to results.json
